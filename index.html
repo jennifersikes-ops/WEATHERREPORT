@@ -37,7 +37,7 @@ header.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-w
 .who{margin-left:auto;color:var(--muted);font-size:14px;display:flex;gap:12px;align-items:center}
 .linkbtn{background:none;border:0;color:var(--signal);text-decoration:underline;padding:4px}
 nav.steps{display:flex;gap:4px;padding:14px 0 0;overflow-x:auto}
-nav.steps button{flex:1;min-width:150px;background:var(--studio-2);color:#cfe0f5;border:0;border-radius:10px 10px 0 0;padding:10px 14px;text-align:left;font-family:var(--head);font-size:20px}
+nav.steps button{flex:1;min-width:140px;background:var(--studio-2);color:#cfe0f5;border:0;border-radius:10px 10px 0 0;padding:10px 14px;text-align:left;font-family:var(--head);font-size:20px}
 nav.steps button span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0a2140;margin-right:8px;font-size:17px}
 nav.steps button.locked{opacity:.6}
 nav.steps button.locked span::after{content:"🔒";font-size:11px;margin-left:1px}
@@ -68,6 +68,12 @@ main{background:var(--paper);color:var(--ink);border-radius:0 0 14px 14px;paddin
 .scard .reg{font-family:var(--head);font-size:18px;color:var(--studio-3)}
 .scard h3{font-size:28px;margin:2px 0 8px}
 .scard p{margin:0}
+.scard .sci{margin-top:10px;padding:8px 10px;border-radius:8px;background:#eef3f9;font-size:15px}
+.scard .sci b,.storyref b{display:block;font-family:var(--head);font-size:16px;color:var(--studio-3)}
+.scard .sci.cl{background:#f3efe4}
+.storyref details{border-top:1px solid #e2e9f3;padding:6px 0}
+.storyref summary{font-weight:700;cursor:pointer}
+.storyref p{margin:4px 0;font-size:14px}
 .scard.W{border-color:#8b5cf6}.scard.W .reg{color:#6d3fd9}
 .scard.C{border-color:#e07b00}.scard.C .reg{color:#b35f00}
 .scard.N{border-color:#1f5fd6}.scard.N .reg{color:#1f5fd6}
@@ -95,6 +101,26 @@ main{background:var(--paper);color:var(--ink);border-radius:0 0 14px 14px;paddin
 .mini b{font-family:var(--head);font-size:18px}
 .mini.W{border-color:#8b5cf6}.mini.C{border-color:#e07b00}.mini.N{border-color:#1f5fd6}.mini.S{border-color:#0f9b6e}
 .result{margin-top:6px;font-size:13.5px}
+.chain{background:#fff;border-left:8px solid var(--studio-3);border-radius:6px 12px 12px 6px;padding:16px 18px;margin-bottom:16px;box-shadow:0 2px 0 #d5deea}
+.chain.W{border-color:#8b5cf6}.chain.C{border-color:#e07b00}.chain.N{border-color:#1f5fd6}.chain.S{border-color:#0f9b6e}
+.chain h3{font-size:26px;margin:0 0 6px}.chain>p{margin:0 0 8px}
+.chain .sci{padding:8px 10px;border-radius:8px;background:#eef3f9;font-size:15px}.chain .sci b{display:block;font-family:var(--head);font-size:16px;color:var(--studio-3)}
+.links{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin-top:12px}
+.link{background:#f6f8fb;border:2px solid #dbe3ee;border-radius:10px;padding:10px}
+.link .lab{font-family:var(--head);font-weight:700;font-size:16px}
+.link .q{display:block;font-size:13px;color:#4a5a78;margin:2px 0 6px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.link .opt{margin:0;font-weight:400;display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border:2px solid #c3cfdf;border-radius:8px;background:#fff;font-size:14px;line-height:1.35;cursor:pointer}
+.link .opt input{margin:2px 0 0;flex:none;width:16px;height:16px;accent-color:var(--studio-3)}
+.link .opt:has(input:checked){border-color:var(--studio-3);background:#e3ecf8;font-weight:600}
+.link .opt:has(input:focus-visible){outline:3px solid var(--signal);outline-offset:1px}
+.link .mark{min-height:1.3em;margin-top:4px;font-size:13.5px}
+.chain .ok{color:#127a47;font-weight:700}.chain .no{color:#b4161b;font-weight:700}
+.chain h3 .ok{font-size:16px;font-family:inherit;margin-left:6px}
+.arrow{align-self:start;margin-top:60px;font-size:24px;color:var(--studio-3);font-weight:700}
+.sum{margin-top:10px;padding:10px 12px;border-radius:8px;background:#e8f6ee;font-size:15px}.sum p{margin:4px 0 0}
+.gate.good{color:#0d5c35;background:#e8f6ee;border-color:#2e9e62}
+@media (max-width:900px){.links{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center;margin-top:0}}
 .result .ok{color:#127a47;font-weight:700}.result .no{color:#b4161b;font-weight:700}
 .hintline{color:#4a5a78;font-size:13px}
 .tip{font-size:13.5px;color:#4a5a78;background:#eef3f9;border-radius:8px;padding:8px 10px}
@@ -171,7 +197,7 @@ table.key th{background:#e2e9f3;font-family:var(--head);font-size:17px}
 <section id="login" class="wrap" hidden>
   <div class="login">
     <h1>Sign in to the newsroom</h1>
-    <p class="lede">You'll get four weather stories, one from each part of the country. Map them, write your forecast, then record it as the station meteorologist.</p>
+    <p class="lede">You'll get four weather stories, one from each part of the country. Map them, trace where their energy comes from, write your forecast, then record it as the station meteorologist.</p>
     <label for="lgName">Your first name</label>
     <input id="lgName" autocomplete="given-name" maxlength="30">
     <label for="lgPer">Class period</label>
@@ -190,8 +216,9 @@ table.key th{background:#e2e9f3;font-family:var(--head);font-size:17px}
   <nav class="steps" aria-label="Project steps">
     <button data-step="1"><span>1</span>Your weather stories</button>
     <button data-step="2"><span>2</span>Build the map</button>
-    <button data-step="3"><span>3</span>Write the forecast</button>
-    <button data-step="4"><span>4</span>Go on air</button>
+    <button data-step="3"><span>3</span>Trace the energy</button>
+    <button data-step="4"><span>4</span>Write the forecast</button>
+    <button data-step="5"><span>5</span>Go on air</button>
   </nav>
   <main>
     <!-- STEP 1 -->
@@ -236,13 +263,22 @@ table.key th{background:#e2e9f3;font-family:var(--head);font-size:17px}
           <button class="btn go" id="checkMap">Check my map</button>
           <p class="hintline">The check looks for the right symbols near the right places. It doesn't grade your report.</p>
           <button class="btn ghost" id="dlMap">Download map picture</button>
-          <button class="btn" data-goto="3">Next: write the forecast</button>
+          <button class="btn" data-goto="3">Next: trace the energy</button>
         </div>
       </div>
     </div>
 
-    <!-- STEP 3 -->
+    <!-- STEP 3: energy chain -->
     <div class="screen" id="s3">
+      <h2 style="font-size:36px">Trace the energy</h2>
+      <p class="lede">Every weather story starts with energy from the Sun. For each place, read the clue, then build the chain: the Sun → water (hydrosphere) → air (atmosphere) → the weather.</p>
+      <div id="chains"></div>
+      <div class="row" style="margin-top:14px"><button class="btn go" id="checkChains">Check my chains</button><button class="btn" data-goto="4" id="toWrite">Next: write the forecast</button></div>
+      <p class="gate" id="chainMsg" role="status"></p>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="screen" id="s4">
       <h2 style="font-size:36px">Write your forecast</h2>
       <p class="lede">You're the meteorologist. Explain all four weather stories on your map in your own words, and tell viewers <em>why</em> each system brings the weather it does. This is the script you'll read on air.</p>
       <div class="report">
@@ -250,11 +286,12 @@ table.key th{background:#e2e9f3;font-family:var(--head);font-size:17px}
           <label for="script" class="sr" style="font-weight:700">Your script</label>
           <textarea id="script" placeholder="Good evening! I'm ___ with the Weather Desk. Let's look at the map…"></textarea>
           <p class="meter" id="meter"></p>
-          <div class="row"><button class="btn ghost" id="copyScript">Copy my script</button><button class="btn" data-goto="4" id="toAir">Next: go on air</button></div>
+          <div class="row"><button class="btn ghost" id="copyScript">Copy my script</button><button class="btn" data-goto="5" id="toAir">Next: go on air</button></div>
           <p class="gate" id="gateMsg" role="alert" hidden></p>
         </div>
         <div class="side">
           <div class="panel"><h3>Script checklist</h3><ul class="check" id="checklist"></ul></div>
+          <div class="panel storyref"><h3>Your four stories</h3><div id="storyRef"></div></div>
           <div class="panel frames"><h3>Sentence starters</h3><div id="frames"></div></div>
           <div class="panel"><h3>Science words to use</h3><div class="words" id="wordbank"></div></div>
         </div>
@@ -262,7 +299,7 @@ table.key th{background:#e2e9f3;font-family:var(--head);font-size:17px}
     </div>
 
     <!-- STEP 4 -->
-    <div class="screen" id="s4">
+    <div class="screen" id="s5">
       <h2 style="font-size:36px">Go on air</h2>
       <p class="lede">Your map is on the studio screen. Pick your meteorologist and a voice. The computer can read your script for you, or you can read it yourself into the microphone. Then make your video, download it, and clear the Chromebook for the next class.</p>
       <div class="studio">
@@ -391,6 +428,287 @@ const CARDS = [
  {id:"S8",place:"Richmond, Virginia",key:"Richmond",st:"VA",text:"A high pressure system over Richmond, Virginia is bringing clear, sunny weather.",need:["H"],wx:[["sunny"]]},
  {id:"S9",place:"Charleston, South Carolina",key:"Charleston",st:"SC",text:"A warm front is pushing inland at Charleston, South Carolina. Clouds and steady rain will be followed by warm, sticky air.",need:["warm"],wx:[["rain"]]}
 ];
+/* TEKS 8.10A: where the energy and water come from, and how this fits the local climate */
+const ENERGY = {
+"W1": {
+"en": "The Sun's energy evaporated water from the Pacific Ocean into the air. As that moist air is pushed up over the coast, it cools and the water vapor condenses into clouds and rain.",
+"water": [
+"pacific",
+"ocean"
+],
+"cl": "Typical. Seattle's climate is mild and rainy in fall and winter because air flows in off the Pacific Ocean."
+},
+"W2": {
+"en": "Moist air from the Pacific Ocean keeps flowing in along the stalled front. It rises, cools, and its water vapor condenses into clouds and light rain.",
+"water": [
+"pacific",
+"ocean"
+],
+"cl": "Typical. Portland's climate has long stretches of gray, wet weather in winter because of moist Pacific air."
+},
+"W3": {
+"en": "Air sinking from high above the cool Pacific Ocean warms and dries out, so water vapor can't condense into clouds. With clear skies, sunlight heats the ground directly.",
+"water": [
+"pacific",
+"ocean"
+],
+"cl": "Typical. Sacramento's climate has dry, sunny summers because high pressure over the Pacific often sits nearby."
+},
+"W4": {
+"en": "Dry desert air is rushing toward the coast and pushing the moist air from the Pacific Ocean back out to sea. The sinking air heats up and dries out, so there is almost no water vapor to make clouds.",
+"water": [
+"pacific",
+"ocean"
+],
+"cl": "Typical in fall and winter. Southern California's climate is dry most of the year, and these dry \"Santa Ana\" winds are a known pattern."
+},
+"W5": {
+"en": "Strong sunlight heated the desert ground, which warmed the air above it. Moist air from the Gulf of California rises fast when the front pushes into it, and the water vapor condenses into thunderstorms.",
+"water": [
+"gulf"
+],
+"cl": "Unusual for most of the year. Phoenix has a desert climate, but summer monsoon storms bring much of its rain."
+},
+"W6": {
+"en": "The low is pulling in moist air from the Pacific Ocean. As that air is lifted, it cools and the water vapor condenses into clouds and showers.",
+"water": [
+"pacific",
+"ocean"
+],
+"cl": "Unusual. Las Vegas has a desert climate and gets only about 4 inches of rain in a whole year."
+},
+"W7": {
+"en": "Cold, dense air from Canada is sliding south and pushing moist air that traveled north from the Gulf of Mexico up the slopes of the Rocky Mountains. The rising air cools and its water vapor freezes into snow.",
+"water": [
+"gulf"
+],
+"cl": "Typical in winter and spring. Denver's climate is dry and sunny overall, but cold fronts often bring snow."
+},
+"W9": {
+"en": "Clear skies let the ground's heat radiate away into space overnight, so the air near the ground gets very cold. Montana is far from any ocean, so there is no large body of water storing heat to keep it warm.",
+"water": [
+"ocean"
+],
+"cl": "Typical in winter. Montana's climate has long, cold winters because it is far north and far from the ocean."
+},
+"W8": {
+"en": "Warmer, moist air from the Pacific Ocean is gliding up and over colder air. As it rises it cools, and the water vapor condenses into a long, light rain.",
+"water": [
+"pacific",
+"ocean"
+],
+"cl": "Typical in spring. Salt Lake City's climate is fairly dry, and most of its rain and snow comes from Pacific storms."
+},
+"C1": {
+"en": "The Sun's energy warmed the Gulf of Mexico, and warm, humid Gulf air spread over Texas. The cold front lifts that air fast, and as the water vapor condenses it releases heat that powers the storms.",
+"water": [
+"gulf"
+],
+"cl": "Typical in spring. North Texas is where moist Gulf air often meets cold, dry air, so severe storms are common."
+},
+"C2": {
+"en": "The Sun's energy warmed the Gulf of Mexico, evaporating huge amounts of water. The low pulls that moist air inland, where it rises, cools, and condenses into heavy rain.",
+"water": [
+"gulf"
+],
+"cl": "Typical. Houston's climate is humid and rainy because it sits right next to the warm Gulf of Mexico."
+},
+"C3": {
+"en": "Warm, humid air from the Gulf of Mexico is flowing north and sliding up over cooler air. As it rises it cools, and the water vapor condenses into clouds and drizzle.",
+"water": [
+"gulf"
+],
+"cl": "Typical. San Antonio's climate is warm and often humid because southerly winds bring in Gulf air."
+},
+"C4": {
+"en": "The Sun heated the flat plains all day, warming the air near the ground. The low draws in moist air from the Gulf of Mexico, which rises and builds thunderstorms.",
+"water": [
+"gulf"
+],
+"cl": "Typical in spring. Kansas is in \"Tornado Alley,\" where moist Gulf air and dry western air meet."
+},
+"C5": {
+"en": "Moist air from the Gulf of Mexico keeps flowing north into the stalled front. It rises along the front, cools, and condenses into clouds and rain day after day.",
+"water": [
+"gulf"
+],
+"cl": "Typical in spring. Kansas City's climate has a wet spring because Gulf moisture often reaches the Midwest."
+},
+"C6": {
+"en": "Clear, calm skies let the ground lose its heat to space overnight. Omaha is far from any ocean, so no large body of water keeps it warm. Water vapor touched the cold ground and froze into frost.",
+"water": [
+"ocean"
+],
+"cl": "Typical in fall and winter. Omaha's climate has big temperature swings because it is far from any ocean."
+},
+"C7": {
+"en": "The low is pulling moisture north from the Gulf of Mexico into very cold air. The rising air cools, and its water vapor turns into snow.",
+"water": [
+"gulf"
+],
+"cl": "Typical in winter. Minneapolis has cold, snowy winters because it is far north and in the middle of the continent."
+},
+"C8": {
+"en": "Cold, dry air from Canada is pushing out warmer air that picked up moisture from Lake Michigan. The warm air is lifted, cools, and condenses into a short burst of showers.",
+"water": [
+"michigan",
+"lake"
+],
+"cl": "Typical. Chicago's weather changes quickly, and Lake Michigan softens temperatures near the shore."
+},
+"C9": {
+"en": "Warm, moist air from the Gulf of Mexico is pushing north over cooler air. As it rises it cools, and the water vapor condenses into clouds and steady rain.",
+"water": [
+"gulf"
+],
+"cl": "Typical. New Orleans has a humid, rainy climate because it is surrounded by warm water."
+},
+"N1": {
+"en": "The low pulled moist air north from the Gulf of Mexico and the Great Lakes. As the air rises around the low, it cools and condenses into a cold rain.",
+"water": [
+"gulf",
+"lake"
+],
+"cl": "Typical in fall and spring. Detroit often has cloudy, damp weather, helped by moisture from the Great Lakes."
+},
+"N2": {
+"en": "Sinking air under the high keeps water vapor, even moisture from the nearby Great Lakes, from condensing into clouds. Sunlight passes straight through to warm the ground.",
+"water": [
+"lake"
+],
+"cl": "Typical. Columbus has four seasons, and calm high-pressure days happen in every season."
+},
+"N3": {
+"en": "Warm, humid air that came north from the Gulf of Mexico is ahead of the front. The front shoves it upward so fast that it builds a line of thunderstorms.",
+"water": [
+"gulf"
+],
+"cl": "Typical in summer. Pittsburgh's summers are humid, and cold fronts often trigger storms."
+},
+"N4": {
+"en": "Lake Erie is still warmer than the freezing air blowing over it. Heat and water vapor rise off the lake, then condense and freeze into heavy snow when they reach land.",
+"water": [
+"erie",
+"lake"
+],
+"cl": "Typical in late fall and winter. Buffalo is famous for \"lake-effect snow\" because it sits downwind of Lake Erie."
+},
+"N5": {
+"en": "Warm, humid air off the Atlantic Ocean is sliding up over cooler air. As it rises it cools, and the water vapor condenses into light rain.",
+"water": [
+"atlantic",
+"ocean"
+],
+"cl": "Typical. New York City's climate is milder than places inland because the Atlantic Ocean slowly gains and loses heat."
+},
+"N6": {
+"en": "Damp air from the Atlantic Ocean keeps flowing in along the stalled front. It rises and its water vapor condenses into clouds and drizzle.",
+"water": [
+"atlantic",
+"ocean"
+],
+"cl": "Typical. Boston is often damp and cloudy because air off the cold Atlantic Ocean carries lots of moisture."
+},
+"N7": {
+"en": "Long winter nights and clear skies let the ground radiate its heat into space. Inland Maine is too far from the Atlantic Ocean for the ocean's stored heat to keep it warm.",
+"water": [
+"atlantic",
+"ocean"
+],
+"cl": "Typical in winter. Maine has long, cold winters because it is far north and gets less direct sunlight in winter."
+},
+"N8": {
+"en": "Warm, moist air from the Atlantic Ocean is gliding over freezing air near the ground. Snow melts into rain in the warm layer, then refreezes into sleet as it falls through the cold layer.",
+"water": [
+"atlantic",
+"ocean"
+],
+"cl": "Typical in winter. Vermont gets snow, sleet, and freezing rain when warm and cold air meet."
+},
+"N9": {
+"en": "Warm, humid air from the Atlantic Ocean and Chesapeake Bay is ahead of the front. The front lifts it quickly, and the water vapor condenses into a burst of heavy rain.",
+"water": [
+"atlantic",
+"ocean",
+"chesapeake",
+"bay"
+],
+"cl": "Typical. Baltimore's climate is humid, and cold fronts pass through often, especially in spring."
+},
+"S1": {
+"en": "The Sun heated the ground and the humid Gulf of Mexico air above it. The front lifts that air so high that water freezes into hail inside the storm.",
+"water": [
+"gulf"
+],
+"cl": "Typical in spring. Atlanta's humid climate gives storms plenty of fuel from Gulf moisture."
+},
+"S2": {
+"en": "The Sun keeps the ocean around Miami very warm, so lots of water evaporates. The low pulls this moist air together, and it rises and condenses into heavy rain.",
+"water": [
+"atlantic",
+"ocean",
+"gulf"
+],
+"cl": "Typical in summer. Miami's tropical climate is hot and wet because it is surrounded by warm ocean water."
+},
+"S3": {
+"en": "Sinking air under the high stops clouds from forming, so strong sunlight heats the ground. The nearby Atlantic Ocean and Gulf of Mexico keep the air humid, even on sunny days.",
+"water": [
+"atlantic",
+"ocean",
+"gulf"
+],
+"cl": "Typical in winter and spring. Orlando is warm all year because it is close to the equator and surrounded by warm water."
+},
+"S4": {
+"en": "Warm, moist air from the Gulf of Mexico is moving north and gliding over cooler air. As it rises it cools, and its water vapor condenses into low clouds and drizzle.",
+"water": [
+"gulf"
+],
+"cl": "Typical. Nashville's climate is humid, with Gulf air bringing rain in every season."
+},
+"S5": {
+"en": "Warm, humid air from the Gulf of Mexico is flowing north into the low. As it rises, the water vapor condenses and releases heat, which makes the storms stronger.",
+"water": [
+"gulf"
+],
+"cl": "Typical in spring. Alabama gets many tornadoes because warm Gulf air often meets cooler, drier air there."
+},
+"S6": {
+"en": "Moist air from the Atlantic Ocean keeps flowing toward the stalled front, where it rises and condenses into clouds and light rain.",
+"water": [
+"atlantic",
+"ocean"
+],
+"cl": "Typical. Charlotte's humid climate gets rain spread out through the whole year."
+},
+"S7": {
+"en": "Humid air from the Gulf of Mexico was ahead of the front. The cold front lifted it into thunderstorms, and now cooler, drier air from the north is moving in.",
+"water": [
+"gulf"
+],
+"cl": "Typical in spring and fall. Arkansas sits where Gulf air and northern air often clash."
+},
+"S8": {
+"en": "Sinking air under the high dries the air out, so water vapor from the nearby Chesapeake Bay and Atlantic Ocean can't condense into clouds. Sunlight passes straight through to heat the ground.",
+"water": [
+"atlantic",
+"ocean",
+"chesapeake",
+"bay"
+],
+"cl": "Typical. Richmond has four seasons, and fair-weather high pressure is common in fall."
+},
+"S9": {
+"en": "Warm, humid air off the Atlantic Ocean is pushing inland over cooler air. It rises, cools, and condenses into clouds and steady rain.",
+"water": [
+"atlantic",
+"ocean"
+],
+"cl": "Typical. Charleston's coastal climate is warm and humid because of the nearby Atlantic Ocean."
+}
+};
+CARDS.forEach(c=>Object.assign(c,ENERGY[c.id]));
 CARDS.forEach(c=>{c.r=c.id[0];c.pt=MAP.pts[c.id];c.west=/just west of|approaching .* from the west/.test(c.text)});
 const CARD = Object.fromEntries(CARDS.map(c=>[c.id,c]));
 
@@ -477,9 +795,9 @@ let S=null; // session {period,num,name}
 let D=null; // saved data
 const $=s=>document.querySelector(s);
 const keyFor=s=>`wxdesk:P${s.period}:${s.num}`;
-function defaults(){return {items:[],script:"",fig:"woman",skin:"#c68a62",hair:"#3b2416",outfit:"#1d5fa8",station:"Sikes Weather Center",labels:true,voiceMode:"computer",voice:"f2",voiceAuto:true,rate:155,pitch:50,captions:true}}
+function defaults(){return {items:[],script:"",fig:"woman",skin:"#c68a62",hair:"#3b2416",outfit:"#1d5fa8",station:"Sikes Weather Center",labels:true,v:2,chain:{},voiceMode:"computer",voice:"f2",voiceAuto:true,rate:155,pitch:50,captions:true}}
 function save(){try{localStorage.setItem(keyFor(S),JSON.stringify(D))}catch(e){}}
-function load(){let d=null;try{d=JSON.parse(localStorage.getItem(keyFor(S))||"null")}catch(e){}D=Object.assign(defaults(),d||{})}
+function load(){let d=null;try{d=JSON.parse(localStorage.getItem(keyFor(S))||"null")}catch(e){}if(d&&!d.v&&d.step>=3)d.step++;D=Object.assign(defaults(),d||{})}
 function myCards(){return assignments(S.period)[S.num-1].map(id=>CARD[id])}
 
 /* ---------- routing ---------- */
@@ -508,7 +826,7 @@ function startApp(){
   load();undoStack=[];selected=null;downloaded=false;resetVideo();show("app");
   const w=$("#who");w.innerHTML="";const sp=document.createElement("span");sp.textContent=`${S.name} · Period ${S.period} · #${S.num}`;w.append(sp);
   const b=document.createElement("button");b.className="linkbtn";b.textContent="Not you? Switch";b.onclick=()=>{localStorage.removeItem("wxdesk:last");S=null;stopLoop();route()};w.append(b);
-  renderCards();renderMapCards();renderItems();renderLabels();
+  renderCards();renderMapCards();renderItems();renderLabels();renderChains();
   $("#showLabels").checked=D.labels;$("#script").value=D.script;updateReport();
   $("#station").value=D.station;syncOpts();
   go(D.step||1);
@@ -516,9 +834,14 @@ function startApp(){
 
 /* ---------- steps ---------- */
 function go(n){
-  if(n===4&&!scriptReady()){
-    const left=checkItems().filter(x=>!x[1]).map(x=>x[0]);
+  if(n>=4&&!chainReady()){
     if(!$("#s3").classList.contains("on"))showStep(3);
+    renderChains(true);$("#chainMsg").textContent="Finish all four energy chains before writing your forecast. Fix the links marked ✗.";
+    $("#chainMsg").scrollIntoView({behavior:"smooth",block:"center"});return;
+  }
+  if(n===5&&!scriptReady()){
+    const left=checkItems().filter(x=>!x[1]).map(x=>x[0]);
+    if(!$("#s4").classList.contains("on"))showStep(4);
     $("#gateMsg").hidden=false;$("#gateMsg").textContent="Finish your script checklist before going on air. Still to do: "+left.join("; ")+".";
     $("#gateMsg").scrollIntoView({behavior:"smooth",block:"center"});return;
   }
@@ -528,7 +851,7 @@ function showStep(n){
   document.querySelectorAll("nav.steps button").forEach(b=>b.setAttribute("aria-current",+b.dataset.step===n?"step":"false"));
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id==="s"+n));
   D.step=n;save();
-  if(n===4){buildStudio()}else{stopLoop()}
+  if(n===5){buildStudio()}else{stopLoop()}
   window.scrollTo({top:0});
 }
 document.querySelectorAll("nav.steps button").forEach(b=>b.onclick=()=>go(+b.dataset.step));
@@ -537,7 +860,8 @@ document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if
 /* ---------- step 1 ---------- */
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderCards(){
-  $("#myCards").innerHTML=myCards().map(c=>`<article class="scard ${c.r}"><div class="reg">${REGIONS[c.r]}</div><h3>${esc(c.place)}</h3><p>${esc(c.text)}</p></article>`).join("");
+  $("#storyRef").innerHTML=myCards().map(c=>`<details><summary>${esc(c.place)}</summary><p>${esc(c.text)}</p><p><b>Energy and water</b>${esc(c.en)}</p><p><b>Climate check</b>${esc(c.cl)}</p></details>`).join("");
+  $("#myCards").innerHTML=myCards().map(c=>`<article class="scard ${c.r}"><div class="reg">${REGIONS[c.r]}</div><h3>${esc(c.place)}</h3><p>${esc(c.text)}</p><div class="sci"><b>Where the energy and water come from</b>${esc(c.en)}</div><div class="sci cl"><b>Climate check</b>${esc(c.cl)}</div></article>`).join("");
 }
 const GUIDE=[
  ["H","High pressure","Cool, sinking air. Sinking air warms and dries out, so clouds can't form. Expect clear skies and calm weather. Winds circle clockwise and flow outward."],
@@ -643,7 +967,7 @@ $("#dlMap").onclick=async()=>{
   c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`${S.name}-weather-map.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)});
 };
 
-/* ---------- step 3: report ---------- */
+/* ---------- step 4: report ---------- */
 const SYS_RX={H:/high[- ]pressure/i,L:/low[- ]pressure/i,cold:/cold front/i,warm:/warm front/i,stat:/stationary front/i};
 const WX_RX={sunny:/sun|clear/i,partly:/partly/i,cloudy:/cloud|gray|grey/i,rain:/rain|shower|drizzle/i,thunder:/thunder|storm/i,snow:/snow/i,sleet:/sleet|hail|freezing/i,tornado:/tornado/i,windy:/wind|gust/i,fog:/fog/i};
 function updateReport(){
@@ -653,11 +977,12 @@ function updateReport(){
   const items=checkItems();
   $("#checklist").innerHTML=items.map(([l,ok])=>`<li class="${ok?"done":""}">${l}</li>`).join("");
   const ready=items.every(x=>x[1]);
-  const tab=document.querySelector('nav.steps button[data-step="4"]');tab.classList.toggle("locked",!ready);
+  const tab=document.querySelector('nav.steps button[data-step="5"]');tab.classList.toggle("locked",!ready||!chainReady());
   tab.title=ready?"":"Finish the script checklist first";
   if(ready)$("#gateMsg").hidden=true;
 }
 function scriptReady(){return checkItems().every(x=>x[1])}
+const PROC_RX=[/evaporat/i,/condens/i,/convection/i,/water vapor/i,/\bheat(s|ed|ing)?\b/i,/\b(rise|rises|rising|rose|lifted|lifts)\b/i,/\b(sink|sinks|sinking|sank)\b/i,/absorb/i,/radiat/i,/\b(freez|froze)/i,/\bcool(s|ed|ing)?\b/i];
 function checkItems(){
   const t=(D&&D.script)||"";const words=(t.match(/\S+/g)||[]).length;const cs=myCards(),low=t.toLowerCase();
   return [
@@ -665,6 +990,10 @@ function checkItems(){
     ["Names each front or pressure system",cs.every(c=>c.need.every(n=>SYS_RX[n].test(t)))],
     ["Describes the weather at each place",cs.every(c=>c.wx.every(g=>g.some(x=>WX_RX[x].test(t))))],
     ["Opens like a newscast and signs off at the end",/(good (morning|afternoon|evening)|welcome|hello|hi\b)/i.test(t)&&/(back to you|that'?s (your|the) (forecast|weather)|stay (safe|dry|warm)|see you|have a great|signing off)/i.test(t)],
+    ["Explains the Sun's role (the Sun, sunlight, or solar energy)",/\b(sun|sun'?s|sunlight|solar)\b/i.test(t)],
+    ["Names where each place's water or moisture came from (ocean, Gulf, or lake)",cs.every(c=>c.water.some(w=>low.includes(w)))],
+    ["Uses at least 3 process words (evaporation, condensation, heating, rising air…)",PROC_RX.filter(r=>r.test(t)).length>=3],
+    ["Says whether the weather is typical or unusual for the climate",/\bclimates?\b/i.test(t)&&/\b(typical|normal|usual|unusual|common|uncommon|rare|average)\b/i.test(t)],
     ["Long enough to cover all four stories (100+ words)",words>=100]
   ];
 }
@@ -672,16 +1001,72 @@ $("#script").addEventListener("input",()=>{D.script=$("#script").value;updateRep
 $("#frames").innerHTML=[
  "Good evening! I'm ___, and this is your forecast from the ___.",
  "Let's start out in ___. A ___ is sitting right over the city, which means ___ because ___.",
+ "This weather started with the Sun. Sunlight heated the ___, and water evaporated into the air.",
+ "Moist air from the ___ rose, cooled, and its water vapor condensed into ___.",
  "Now let's travel to ___. Here we're tracking a ___. Expect ___, because ___.",
- "Next up is ___, where a ___ means ___.",
+ "Is this normal for ___? It's [typical / unusual], because ___'s climate is ___.",
  "Finally, in ___, the map shows ___. That's why folks there will see ___.",
  "If you live in ___, remember to ___.",
  "That's your weather for today. Back to you!"
 ].map(s=>`<p>${s}</p>`).join("");
-$("#wordbank").innerHTML=["air mass","high pressure","low pressure","cold front","warm front","stationary front","rising air","sinking air","condenses","humid","temperature drop","precipitation","clockwise","counterclockwise"].map(w=>`<span>${w}</span>`).join("");
+$("#wordbank").innerHTML=["the Sun's energy","uneven heating","evaporation","condensation","water vapor","convection","hydrosphere","atmosphere","Gulf of Mexico","Pacific Ocean","Atlantic Ocean","climate","typical","unusual","air mass","high pressure","low pressure","cold front","warm front","stationary front","rising air","sinking air","condenses","humid","temperature drop","precipitation","clockwise","counterclockwise"].map(w=>`<span>${w}</span>`).join("");
 $("#copyScript").onclick=async()=>{try{await navigator.clipboard.writeText($("#script").value);$("#copyScript").textContent="Copied"}catch(e){$("#script").select()}setTimeout(()=>$("#copyScript").textContent="Copy my script",1500)};
 
-/* ---------- step 4: studio ---------- */
+const CHAIN = {"W1": {"sun": "evap", "water": ["Pacific Ocean"], "air": "rise", "wx": "Thick clouds and steady rain"}, "W2": {"sun": "evap", "water": ["Pacific Ocean"], "air": "rise", "wx": "Gray skies and light rain for days"}, "W3": {"sun": "ground", "water": ["Pacific Ocean"], "air": "sink", "wx": "Clear, calm, sunny skies"}, "W4": {"sun": "ground", "water": ["Pacific Ocean"], "air": "sink", "wx": "Clear skies and dry, gusty winds"}, "W5": {"sun": "ground", "water": ["Gulf of California"], "air": "rise", "wx": "Thunderstorms and blowing dust"}, "W6": {"sun": "evap", "water": ["Pacific Ocean"], "air": "rise", "wx": "Clouds and scattered showers"}, "W7": {"sun": "evap", "water": ["Gulf of Mexico"], "air": "rise", "wx": "A sharp temperature drop and snow"}, "W8": {"sun": "evap", "water": ["Pacific Ocean"], "air": "rise", "wx": "Light, steady rain, then milder air"}, "W9": {"sun": "night", "water": ["No large body of water nearby"], "air": "sink", "wx": "Sunny, calm, and very cold"}, "C1": {"sun": "evap", "water": ["Gulf of Mexico"], "air": "rise", "wx": "Strong thunderstorms and possible tornadoes"}, "C2": {"sun": "evap", "water": ["Gulf of Mexico"], "air": "rise", "wx": "Heavy rain and thunderstorms"}, "C3": {"sun": "evap", "water": ["Gulf of Mexico"], "air": "rise", "wx": "Clouds and drizzle, then warm, humid air"}, "C4": {"sun": "ground", "water": ["Gulf of Mexico"], "air": "rise", "wx": "Strong winds and thunderstorms"}, "C5": {"sun": "evap", "water": ["Gulf of Mexico"], "air": "rise", "wx": "Days of clouds and on-and-off rain"}, "C6": {"sun": "night", "water": ["No large body of water nearby"], "air": "sink", "wx": "Clear skies and a frosty morning"}, "C7": {"sun": "evap", "water": ["Gulf of Mexico"], "air": "rise", "wx": "Heavy snow and strong winds"}, "C8": {"sun": "evap", "water": ["Lake Michigan", "Great Lakes"], "air": "rise", "wx": "Quick showers, then colder air"}, "C9": {"sun": "evap", "water": ["Gulf of Mexico"], "air": "rise", "wx": "Steady rain, then warm, humid air"}, "N1": {"sun": "evap", "water": ["Great Lakes", "Gulf of Mexico"], "air": "rise", "wx": "Clouds and a cold, steady rain"}, "N2": {"sun": "ground", "water": ["Great Lakes"], "air": "sink", "wx": "A sunny, calm day"}, "N3": {"sun": "evap", "water": ["Gulf of Mexico"], "air": "rise", "wx": "A line of thunderstorms"}, "N4": {"sun": "evap", "water": ["Lake Erie", "Great Lakes"], "air": "rise", "wx": "Heavy lake-effect snow"}, "N5": {"sun": "evap", "water": ["Atlantic Ocean"], "air": "rise", "wx": "Light rain, then warmer air"}, "N6": {"sun": "evap", "water": ["Atlantic Ocean"], "air": "rise", "wx": "Cloudy, damp weather for days"}, "N7": {"sun": "night", "water": ["Atlantic Ocean"], "air": "sink", "wx": "Clear, calm, and frigid"}, "N8": {"sun": "evap", "water": ["Atlantic Ocean"], "air": "rise", "wx": "Sleet and freezing rain"}, "N9": {"sun": "evap", "water": ["Atlantic Ocean", "Chesapeake Bay"], "air": "rise", "wx": "Gusty winds and a burst of heavy rain"}, "S1": {"sun": "ground", "water": ["Gulf of Mexico"], "air": "rise", "wx": "Severe thunderstorms with hail"}, "S2": {"sun": "evap", "water": ["Atlantic Ocean"], "air": "rise", "wx": "Heavy rain and gusty winds"}, "S3": {"sun": "ground", "water": ["Atlantic Ocean", "Gulf of Mexico"], "air": "sink", "wx": "Sunny skies and calm winds"}, "S4": {"sun": "evap", "water": ["Gulf of Mexico"], "air": "rise", "wx": "Low clouds and drizzle, then warmer air"}, "S5": {"sun": "evap", "water": ["Gulf of Mexico"], "air": "rise", "wx": "Thunderstorms and a tornado watch"}, "S6": {"sun": "evap", "water": ["Atlantic Ocean"], "air": "rise", "wx": "Days of clouds and light rain"}, "S7": {"sun": "evap", "water": ["Gulf of Mexico"], "air": "rise", "wx": "Thunderstorms, then cooler, drier air"}, "S8": {"sun": "ground", "water": ["Chesapeake Bay", "Atlantic Ocean"], "air": "sink", "wx": "Clear, sunny weather"}, "S9": {"sun": "evap", "water": ["Atlantic Ocean"], "air": "rise", "wx": "Clouds and steady rain, then warm, sticky air"}};
+
+/* ---------- step 3: energy chain (TEKS 8.10A) ---------- */
+const WX_KIND={"W3": "sun", "W4": "sun", "W9": "sun", "C6": "sun", "N2": "sun", "N7": "sun", "S3": "sun", "S8": "sun", "W1": "rain", "W2": "rain", "W6": "rain", "W8": "rain", "C3": "rain", "C5": "rain", "C9": "rain", "N1": "rain", "N5": "rain", "N6": "rain", "S4": "rain", "S6": "rain", "S9": "rain", "C8": "rain", "N9": "rain", "S2": "rain", "W5": "storm", "C1": "storm", "C2": "storm", "C4": "storm", "N3": "storm", "S1": "storm", "S5": "storm", "S7": "storm", "W7": "snow", "C7": "snow", "N4": "snow", "N8": "ice"};
+const SUN_OPT={evap:"Sunlight heated the water, and some of it evaporated into water vapor",ground:"Sunlight heated the ground, which warmed the air above it",night:"With no sunlight at night, the ground's heat radiated away into space"};
+const AIR_OPT={rise:"Moist air rose and cooled, so water vapor condensed into clouds",sink:"Air sank and warmed, so water vapor could not condense into clouds",still:"The air stayed perfectly still, so nothing in the sky changed"};
+const WATER_POOL=["Pacific Ocean","Gulf of Mexico","Atlantic Ocean","Great Lakes","No large body of water nearby"];
+const SLOTS=[["sun","☀️","1. The Sun","What did the Sun's energy do?"],["water","💧","2. Water (hydrosphere)","Which body of water is part of this story?"],["air","🌬️","3. Air (atmosphere)","What did the air do?"],["wx","⛈️","4. The weather","What weather did it make?"]];
+function shuffleSeeded(arr,seed){const r=rng(hashStr(seed));const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function chainOptions(c){
+  const k=CHAIN[c.id],o={};
+  o.sun=shuffleSeeded(Object.keys(SUN_OPT).map(v=>[v,SUN_OPT[v]]),c.id+"sun");
+  const w=[...k.water];for(const x of shuffleSeeded(WATER_POOL,c.id+"wp")){if(w.length>=4)break;if(!w.includes(x))w.push(x)}
+  o.water=shuffleSeeded(w.map(v=>[v,v]),c.id+"w");
+  o.air=shuffleSeeded(Object.keys(AIR_OPT).map(v=>[v,AIR_OPT[v]]),c.id+"air");
+  /* wrong weather choices come from two other kinds of weather, so only one choice fits */
+  const others=shuffleSeeded(CARDS.filter(x=>WX_KIND[x.id]!==WX_KIND[c.id]),c.id+"wx");
+  const d1=others[0],d2=others.find(x=>WX_KIND[x.id]!==WX_KIND[d1.id]);
+  o.wx=shuffleSeeded([k.wx,CHAIN[d1.id].wx,CHAIN[d2.id].wx].map(v=>[v,v]),c.id+"wxo");
+  return o;
+}
+function slotOk(c,slot,v){const k=CHAIN[c.id];return slot==="water"?k.water.includes(v):v===k[slot]}
+function chainDone(c){const a=(D.chain||{})[c.id]||{};return SLOTS.every(([s])=>a[s]&&slotOk(c,s,a[s]))}
+function chainReady(){return myCards().every(chainDone)}
+function chainSentence(c){const a=D.chain[c.id];
+  return `In ${c.key}, ${SUN_OPT[a.sun].charAt(0).toLowerCase()+SUN_OPT[a.sun].slice(1)}. `+(a.water==="No large body of water nearby"?`There is no large body of water nearby to store heat. `:`The ${a.water} is part of this story. `)+`${AIR_OPT[a.air]}. The result: ${a.wx.charAt(0).toLowerCase()+a.wx.slice(1)}.`}
+function renderChains(marks){
+  D.chain=D.chain||{};
+  $("#chains").innerHTML=myCards().map(c=>{
+    const o=chainOptions(c),a=D.chain[c.id]||{},done=chainDone(c);
+    const cols=SLOTS.map(([s,ic,lab,q],i)=>{
+      const m=marks&&a[s]?(slotOk(c,s,a[s])?'<span class="ok">✓</span>':'<span class="no">✗ Try again</span>'):(marks?'<span class="no">Pick one</span>':"");
+      return `${i?'<div class="arrow" aria-hidden="true">→</div>':""}<div class="link"><div class="lab">${ic} ${lab}</div><div class="q">${q}</div>
+      <div class="opts" role="radiogroup" aria-label="${lab}">${o[s].map(([v,t])=>`<label class="opt"><input type="radio" name="ch-${c.id}-${s}" value="${esc(v)}" data-card="${c.id}" data-slot="${s}"${a[s]===v?" checked":""}><span>${esc(t)}</span></label>`).join("")}</div><div class="mark">${m}</div></div>`}).join("");
+    return `<article class="chain ${c.r}"><h3>${esc(c.place)}${done&&marks!==undefined?' <span class="ok">Chain complete ✓</span>':""}</h3>
+      <p>${esc(c.text)}</p><div class="sci"><b>Clue: where the energy and water come from</b>${esc(c.en)}</div>
+      <div class="links">${cols}</div>
+      ${done?`<div class="sum"><b>Your chain in one sentence</b> (you can use this in your script)<p>${esc(chainSentence(c))}</p></div>`:""}</article>`}).join("");
+  updateChainGate();
+}
+document.addEventListener("change",e=>{const el=e.target.closest("input[data-slot]");if(!el)return;
+  D.chain=D.chain||{};(D.chain[el.dataset.card]=D.chain[el.dataset.card]||{})[el.dataset.slot]=el.value;save();updateChainGate()});
+function updateChainGate(){
+  const ready=chainReady(),t4=document.querySelector('nav.steps button[data-step="4"]');
+  t4.classList.toggle("locked",!ready);t4.title=ready?"":"Finish your four energy chains first";
+  $("#toWrite").disabled=!ready;
+  const left=myCards().filter(c=>!chainDone(c)).length;
+  $("#chainMsg").textContent=ready?"All four chains are complete. Head to step 4 and use them in your script.":`Complete all four energy chains to unlock step 4 (${left} left).`;
+  $("#chainMsg").className="gate"+(ready?" good":"");
+  updateReport();
+}
+$("#checkChains").onclick=()=>{renderChains(true);const all=chainReady();
+  $("#chainMsg").textContent=all?"All four chains are complete. Head to step 4 and use them in your script.":"Some links are wrong or empty. Reread the clue for that place, fix the ones marked ✗, and check again.";};
+
+/* ---------- step 5: studio ---------- */
 const SKINS=["#f3d2b3","#e0b08a","#c68a62","#9a6440","#6b4126","#45291a"];
 const HAIRS=["#1d140e","#3b2416","#7a4a24","#c9923f","#e4c27a","#8a8f99"];
 const OUTFITS=["#1d5fa8","#b0232a","#1f7a52","#5b3b8c","#2b2f38","#d9822b"];
@@ -802,7 +1187,7 @@ function drawCaption(text){
 function sentencesOf(t){return t.replace(/\s+/g," ").trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"“'])/).map(s=>s.trim()).filter(Boolean)}
 function setPrompter(){
   const r=$("#roll");r.style.transform="translateY(0)";scrollY=0;
-  if(!D.script.trim()){r.textContent="Your script from step 3 shows up here. Write it first, then come back.";return}
+  if(!D.script.trim()){r.textContent="Your script from step 4 shows up here. Write it first, then come back.";return}
   if(D.voiceMode==="computer"){r.innerHTML=sentencesOf(D.script).map((s,i)=>`<span data-i="${i}">${esc(s)}</span>`).join("")}
   else r.textContent=D.script;
 }
@@ -862,7 +1247,7 @@ function startRecorder(audioTrack){
 }
 $("#recBtn").onclick=async()=>{
   $("#recErr").textContent="";
-  if(!D.script.trim()){$("#recErr").textContent="Write your script in step 3 first.";return}
+  if(!D.script.trim()){$("#recErr").textContent="Write your script in step 4 first.";return}
   if(!window.MediaRecorder||!cv.captureStream){$("#recErr").textContent="This browser can't make videos. Open the page in Chrome.";return}
   resetVideo();setBusy(true);setPrompter();
   try{
@@ -887,7 +1272,7 @@ function stopRec(){
 }
 $("#stopBtn").onclick=()=>{if(recording)stopRec();else{clearTimeout(stopTimer);stopAudio();stopScroll();setBusy(false);$("#recStatus").textContent=""}};
 $("#listenBtn").onclick=async()=>{
-  $("#recErr").textContent="";if(!D.script.trim()){$("#recErr").textContent="Write your script in step 3 first.";return}
+  $("#recErr").textContent="";if(!D.script.trim()){$("#recErr").textContent="Write your script in step 4 first.";return}
   setBusy(true);setPrompter();
   try{const clips=await synthesize();const end=playClips(clips,null);$("#recStatus").textContent="Playing your script…";
     stopTimer=setTimeout(()=>{stopAudio();setBusy(false);$("#recStatus").textContent=""},(end-AC.currentTime+0.5)*1000)}
@@ -912,7 +1297,7 @@ $("#tPer").onchange=renderKey;
 $("#tClearAll").onclick=()=>{const ks=Object.keys(localStorage).filter(k=>k.startsWith("wxdesk:"));if(!ks.length){alert("There's no Weather Desk work saved on this Chromebook.");return}
   if(confirm(`Delete all saved Weather Desk work on this Chromebook? This can't be undone.`)){ks.forEach(k=>localStorage.removeItem(k));alert("Cleared.")}};$("#tCount").oninput=renderKey;
 $("#tBack").onclick=()=>{location.hash="";route()};
-function keyLine(c){return `<b>${esc(c.place)}</b>: ${c.need.map(n=>NAMES[n]).join(", ")}${c.west?" (just west)":""}; ${c.wx.map(g=>g.map(x=>NAMES[x]).join("/")).join(", ")}`}
+function keyLine(c){return `<b>${esc(c.place)}</b>: ${c.need.map(n=>NAMES[n]).join(", ")}${c.west?" (just west)":""}; water: ${CHAIN[c.id].water.join(" or ")}; ${c.wx.map(g=>g.map(x=>NAMES[x]).join("/")).join(", ")}`}
 function renderKey(){
   const p=+$("#tPer").value,n=Math.max(1,Math.min(MAX_STUDENTS,+$("#tCount").value||1)),a=assignments(p);
   let h=`<caption style="text-align:left;font-family:var(--head);font-size:22px;padding:6px 0">Period ${p}</caption><tr><th>#</th><th>Story 1</th><th>Story 2</th><th>Story 3</th><th>Story 4</th></tr>`;
