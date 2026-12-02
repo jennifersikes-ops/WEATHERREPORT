@@ -41,6 +41,14 @@ nav.steps button{flex:1;min-width:140px;background:var(--studio-2);color:#cfe0f5
 nav.steps button span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0a2140;margin-right:8px;font-size:17px}
 nav.steps button.locked{opacity:.6}
 nav.steps button.locked span::after{content:"🔒";font-size:11px;margin-left:1px}
+.spelltip{margin:4px 0 0}
+.spellbox{background:#fff;border:2px solid #c3cfdf;border-radius:10px;padding:12px 14px;margin-top:10px}
+.spellhead{margin:0 0 8px;font-weight:700}.spellhead.good{color:#127a47}
+.spellrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #e2e9f3}
+.spellrow .bad{font-weight:700;color:#b4161b;text-decoration:underline wavy #b4161b;text-underline-offset:3px;min-width:90px}
+.spellrow .fixes{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.spellrow .fix{padding:5px 10px;font-size:14px}
+.spellrow .keep{color:#1d5189;font-size:14px;text-decoration:underline}
 .gate{background:#fdecec;border:2px solid var(--warm);color:#8a1015;border-radius:10px;padding:10px 12px;font-weight:700;margin:10px 0}
 nav.steps button[aria-current="step"]{background:var(--paper);color:var(--ink)}
 nav.steps button[aria-current="step"] span{background:var(--signal);color:var(--ink)}
@@ -284,9 +292,11 @@ table.key th{background:#e2e9f3;font-family:var(--head);font-size:17px}
       <div class="report">
         <div>
           <label for="script" class="sr" style="font-weight:700">Your script</label>
-          <textarea id="script" placeholder="Good evening! I'm ___ with the Weather Desk. Let's look at the map…"></textarea>
+          <textarea id="script" spellcheck="true" lang="en" placeholder="Good evening! I'm ___ with the Weather Desk. Let's look at the map…"></textarea>
           <p class="meter" id="meter"></p>
-          <div class="row"><button class="btn ghost" id="copyScript">Copy my script</button><button class="btn" data-goto="5" id="toAir">Next: go on air</button></div>
+          <p class="hintline spelltip">Red squiggly line under a word? Right-click it (or tap with two fingers) to pick the right spelling.</p>
+          <div class="row"><button class="btn ghost" id="spellBtn">Check my spelling</button><button class="btn ghost" id="copyScript">Copy my script</button><button class="btn" data-goto="5" id="toAir">Next: go on air</button></div>
+          <div class="spellbox" id="spellBox" aria-live="polite" hidden></div>
           <p class="gate" id="gateMsg" role="alert" hidden></p>
         </div>
         <div class="side">
@@ -1195,6 +1205,56 @@ function highlight(i){
   document.querySelectorAll("#roll span").forEach(s=>s.classList.toggle("now",+s.dataset.i===i));
   const el=document.querySelector(`#roll span[data-i="${i}"]`);if(el){scrollY=Math.max(0,el.offsetTop-120);$("#roll").style.transform=`translateY(${-scrollY}px)`}
 }
+
+/* ---------- spelling helper (step 4) ---------- */
+let spellLoading=null,spellTimer=null;
+function loadSpell(){
+  if(window.WXSpell)return Promise.resolve();
+  if(!spellLoading)spellLoading=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="spell.js";sc.onload=()=>window.WXSpell?res():rej();sc.onerror=rej;document.head.append(sc)}).catch(e=>{spellLoading=null;throw e});
+  return spellLoading;
+}
+function spellAllowed(){
+  const ok=new Set(["weatherman","weatherwoman","lake","effect","ok","okay"]);
+  const add=t=>String(t||"").split(/[^A-Za-z']+/).forEach(w=>w&&ok.add(w.toLowerCase()));
+  CARDS.forEach(c=>{add(c.place);add(c.key)});add(S&&S.name);add(D&&D.station);
+  ((D&&D.spellOk)||[]).forEach(w=>ok.add(w));
+  return ok;
+}
+function findMisspelled(text){
+  const ok=spellAllowed(),seen=new Map();
+  for(const m of text.matchAll(/[A-Za-z][A-Za-z'’]*[A-Za-z]|[A-Za-z]/g)){
+    const raw=m[0],w=raw.replace(/’/g,"'");
+    if(ok.has(w.toLowerCase())||WXSpell.correct(w)||WXSpell.correct(w.toLowerCase()))continue;
+    const k=w.toLowerCase();if(!seen.has(k))seen.set(k,{word:raw,count:0});seen.get(k).count++;
+  }
+  return [...seen.values()];
+}
+function matchCase(orig,sug){return /^[A-Z]/.test(orig)&&/^[a-z]/.test(sug)?sug[0].toUpperCase()+sug.slice(1):sug}
+function renderSpell(){
+  const box=$("#spellBox");box.hidden=false;
+  const bad=findMisspelled($("#script").value);
+  if(!$("#script").value.trim()){box.innerHTML=`<p class="spellhead">Write some of your script first, then check your spelling.</p>`;return}
+  if(!bad.length){box.innerHTML=`<p class="spellhead good">No spelling mistakes found. Nice work!</p><p class="hintline">The checker can’t catch everything, like “there” when you meant “their.” Read your script out loud to catch the rest.</p>`;return}
+  box.innerHTML=`<p class="spellhead">Check ${bad.length===1?"this word":"these "+bad.length+" words"}:</p>`+bad.map((b,i)=>{
+    const sugs=WXSpell.suggest(b.word.replace(/’/g,"'")).slice(0,3);
+    return `<div class="spellrow"><span class="bad">${esc(b.word)}</span>${b.count>1?`<span class="hintline">(${b.count} times)</span>`:""}<span class="fixes">${sugs.length?sugs.map(x=>`<button class="btn ghost fix" data-word="${esc(b.word)}" data-fix="${esc(matchCase(b.word,x))}">${esc(matchCase(b.word,x))}</button>`).join(""):`<span class="hintline">No suggestions. Try sounding it out.</span>`}<button class="linkbtn keep" data-word="${esc(b.word)}">It’s spelled right</button></span></div>`}).join("");
+}
+function escRx(t){return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+$("#spellBtn").onclick=async()=>{
+  const btn=$("#spellBtn");btn.disabled=true;btn.textContent="Checking…";
+  try{await loadSpell();renderSpell()}
+  catch(e){$("#spellBox").hidden=false;$("#spellBox").innerHTML=`<p class="spellhead">The spelling checker didn’t load. Use the red squiggly lines instead. (Ms. Sikes: make sure spell.js is uploaded in the same place as index.html.)</p>`}
+  btn.disabled=false;btn.textContent="Check my spelling";
+};
+$("#spellBox").addEventListener("click",e=>{
+  const fix=e.target.closest(".fix"),keep=e.target.closest(".keep");
+  if(fix){const ta=$("#script"),w=fix.dataset.word;
+    ta.value=ta.value.replace(new RegExp(`(^|[^A-Za-z'’])${escRx(w)}(?![A-Za-z'’])`,"g"),(m,pre)=>pre+fix.dataset.fix);
+    D.script=ta.value;updateReport();save();renderSpell()}
+  if(keep){D.spellOk=[...new Set([...(D.spellOk||[]),keep.dataset.word.toLowerCase().replace(/’/g,"'")])];save();renderSpell()}
+});
+$("#script").addEventListener("input",()=>{if(window.WXSpell&&!$("#spellBox").hidden){clearTimeout(spellTimer);spellTimer=setTimeout(renderSpell,700)}});
+
 function loadEngine(){
   if(window.meSpeak)return Promise.resolve();
   return new Promise((res,rej)=>{const s=document.createElement("script");s.src="voice.js";s.onload=()=>window.meSpeak?res():rej();s.onerror=rej;document.head.append(s)});
