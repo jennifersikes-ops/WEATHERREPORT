@@ -1002,8 +1002,6 @@ function checkItems(){
     ["Opens like a newscast and signs off at the end",/(good (morning|afternoon|evening)|welcome|hello|hi\b)/i.test(t)&&/(back to you|that'?s (your|the) (forecast|weather)|stay (safe|dry|warm)|see you|have a great|signing off)/i.test(t)],
     ["Explains the Sun's role (the Sun, sunlight, or solar energy)",/\b(sun|sun'?s|sunlight|solar)\b/i.test(t)],
     ["Names where each place's water or moisture came from (ocean, Gulf, or lake)",cs.every(c=>c.water.some(w=>low.includes(w)))],
-    ["Uses at least 3 process words (evaporation, condensation, heating, rising air…)",PROC_RX.filter(r=>r.test(t)).length>=3],
-    ["Says whether the weather is typical or unusual for the climate",/\bclimates?\b/i.test(t)&&/\b(typical|normal|usual|unusual|common|uncommon|rare|average)\b/i.test(t)],
     ["Long enough to cover all four stories (100+ words)",words>=100]
   ];
 }
